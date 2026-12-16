@@ -1,8 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+const editionDateFormat = new Intl.DateTimeFormat("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
 export default function Masthead() {
+  const [editionDate, setEditionDate] = useState("");
+
+  useEffect(() => {
+    setEditionDate(editionDateFormat.format(new Date()));
+  }, []);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -42,7 +56,8 @@ export default function Masthead() {
 
           {/* ══════ Row 4 — edition line ══════ */}
           <p className="mt-3 pb-6 text-center stamp-text text-[11px] text-[#8C8679] sm:text-xs">
-            Tuesday, 28 July 2026 · Vol. I · Selected Works &amp; Notes · Est. 2023
+            {editionDate && <>{editionDate} · </>}
+            Vol. I · Selected Works &amp; Notes · Est. 2023
           </p>
         </div>
       </header>

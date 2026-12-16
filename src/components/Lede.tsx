@@ -32,10 +32,8 @@ export default function Lede() {
                 Currently a Full Stack Developer at Tuenx Technologies, where
                 he&apos;s helped build production sites including GapHatch and Vespor.
                 He also worked on OYUN as a co-developer on a three-person team.
-                Also picking up data analytics work at Venture Launcher, and
-                completed an IBM SkillsBuild internship focused on AI strategy and
-                business intelligence — the business side of tech is part of the
-                file too, not just the code.
+                He completed internships in data analytics at Venture Launcher
+                and in AI strategy and business intelligence through IBM SkillsBuild.
               </p>
             </div>
 

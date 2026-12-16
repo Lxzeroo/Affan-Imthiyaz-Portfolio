@@ -12,10 +12,10 @@ interface Movement {
 
 const movements: Movement[] = [
   {
-    date: "Jul 2026 — Now",
+    date: "Jul 2026 — 8 Oct 2026",
     title: "Data Analytics Intern",
     org: "Venture Launcher",
-    detail: "Contributing to data analytics work alongside ongoing development projects.",
+    detail: "Collected and prepared startup and investor data for an AI-assisted matching product.",
   },
   {
     date: "May 2025 — Now",
