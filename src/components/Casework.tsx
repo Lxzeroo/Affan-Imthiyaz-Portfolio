@@ -11,14 +11,81 @@ interface Exhibit {
   tech: string;
   period: string;
   role: string;
+  contributions?: string[];
   link?: string;
   linkLabel?: string;
-  status?: "active" | "shipped" | "progress";
+  status?: "active" | "shipped" | "progress" | "upcoming";
 }
 
 const exhibits: Exhibit[] = [
   {
     letter: "A",
+    title: "LLMRoute",
+    tag: "Personal Project · Open Source",
+    description:
+      "A gateway for local language models that reuses eligible responses through semantic caching, routes requests by compute and budget, and answers questions using uploaded documents.",
+    tech: "FastAPI · Next.js · PostgreSQL · pgvector · Ollama",
+    period: "",
+    role: "Developer",
+    link: "https://github.com/Lxzeroo/LLMRoute",
+    linkLabel: "View source",
+  },
+  {
+    letter: "B",
+    title: "PyZTNA",
+    tag: "Personal Project · Open Source",
+    description:
+      "A Zero Trust Network Access platform for Windows with multi-factor authentication, attribute-based access control, device attestation, and continuous session verification.",
+    tech: "Python · Django · mTLS · ABAC",
+    period: "",
+    role: "Developer",
+    link: "https://github.com/Lxzeroo/ZTNA",
+    linkLabel: "View source",
+  },
+  {
+    letter: "C",
+    title: "CryptoVault",
+    tag: "Course Project · Open Source",
+    description:
+      "An encrypted file-sharing app that uses the browser’s Web Crypto API for encryption and integrity checks, with a FastAPI backend that stores encrypted files.",
+    tech: "React · Vite · Web Crypto API · FastAPI · SQLite",
+    period: "",
+    role: "Developer",
+    link: "https://github.com/Lxzeroo/cryptovault",
+    linkLabel: "View source",
+  },
+  {
+    letter: "D",
+    title: "OYUN: Sports Venue Booking Platform (Web and Android)",
+    tag: "Collaborative Build",
+    description:
+      "Co-built a platform that helps players in Mangalore discover sports venues, check real-time slot availability, and book online. The platform includes a partner portal for venue owners.",
+    tech: "Web: Next.js, React, TypeScript · Backend: Supabase, PostgreSQL, Clerk · Testing: Playwright",
+    period: "",
+    role: "Co-developer (team of 3)",
+    contributions: [
+      "Helped shape the product and structure the venue discovery and booking flow.",
+      "Worked on the Next.js web app, including its authentication and data stack.",
+      "Investigated local development and end-to-end testing issues, ran TypeScript checks, and reviewed findings with two teammates.",
+    ],
+    link: "https://www.oyun.co.in/countdown",
+    linkLabel: "Visit OYUN",
+    status: "upcoming",
+  },
+  {
+    letter: "E",
+    title: "The Full-Stack Dossier",
+    tag: "Personal Portfolio · Open Source",
+    description:
+      "A responsive developer portfolio built with Next.js and TypeScript, with an editorial layout for projects, work experience, skills, and résumé downloads.",
+    tech: "Next.js · TypeScript · Tailwind CSS · Framer Motion",
+    period: "",
+    role: "Developer",
+    link: "https://github.com/Lxzeroo/Affan-Imthiyaz-Portfolio",
+    linkLabel: "View source",
+  },
+  {
+    letter: "F",
     title: "GapHatch",
     tag: "Client / Collaborative Build",
     description:
@@ -31,7 +98,7 @@ const exhibits: Exhibit[] = [
     status: "shipped",
   },
   {
-    letter: "B",
+    letter: "G",
     title: "Vespor",
     tag: "In Active Development (~60% complete)",
     description:
@@ -44,7 +111,7 @@ const exhibits: Exhibit[] = [
     status: "active",
   },
   {
-    letter: "C",
+    letter: "H",
     title: "Promptly AI",
     tag: "Side Project · Shipped",
     description:
@@ -57,7 +124,7 @@ const exhibits: Exhibit[] = [
     status: "shipped",
   },
   {
-    letter: "D",
+    letter: "I",
     title: "Nemotron Terminal",
     tag: "Side Project · Open Source",
     description:
@@ -70,7 +137,7 @@ const exhibits: Exhibit[] = [
     status: "shipped",
   },
   {
-    letter: "E",
+    letter: "J",
     title: "Zero Trust Engine (ZTE)",
     tag: "In Progress",
     description:
@@ -83,7 +150,7 @@ const exhibits: Exhibit[] = [
     status: "progress",
   },
   {
-    letter: "F",
+    letter: "K",
     title: "Agentic AI Tech News Aggregator",
     tag: "Personal Project",
     description:
@@ -96,11 +163,11 @@ const exhibits: Exhibit[] = [
     status: "shipped",
   },
   {
-    letter: "G",
+    letter: "L",
     title: "Expense Anomaly Detector",
     tag: "Personal Project",
     description:
-      "An ML-powered web app using an Isolation Forest model to flag anomalous spending patterns, with 90%+ accuracy on synthetic financial datasets. Deployed on Streamlit Cloud with interactive real-time dashboards.",
+      "An unsupervised machine learning tool that uses Isolation Forest to flag unusual transactions, with an interactive Streamlit dashboard and a command-line interface.",
     tech: "Python · Scikit-learn · Streamlit · Pandas",
     period: "",
     role: "",
@@ -109,7 +176,7 @@ const exhibits: Exhibit[] = [
     status: "shipped",
   },
   {
-    letter: "H",
+    letter: "M",
     title: "Employee Leave Management System",
     tag: "Personal Project",
     description:
@@ -127,12 +194,14 @@ const statusColors: Record<string, "red" | "amber" | "ink"> = {
   active: "red",
   shipped: "ink",
   progress: "amber",
+  upcoming: "amber",
 };
 
 const statusLabel: Record<string, string> = {
   active: "Active Investigation",
   shipped: "Case Closed",
   progress: "Under Investigation",
+  upcoming: "Launching January 2027",
 };
 
 export default function Casework() {
@@ -147,8 +216,7 @@ export default function Casework() {
           </div>
 
           <p className="body-text mt-4 max-w-xl text-sm sm:text-base">
-            Eight exhibits from the files — spanning client builds, AI
-            platforms, open-source experiments, and infrastructure projects.
+            Collaborative builds, AI applications, and security projects.
           </p>
         </AnimatedSection>
 
@@ -185,6 +253,14 @@ export default function Casework() {
                     <p className="body-text mt-3 text-sm sm:text-base">
                       {exhibit.description}
                     </p>
+
+                    {exhibit.contributions && (
+                      <ul className="body-text mt-3 list-disc space-y-1 pl-5 text-sm sm:text-base">
+                        {exhibit.contributions.map((contribution) => (
+                          <li key={contribution}>{contribution}</li>
+                        ))}
+                      </ul>
+                    )}
 
                     <p className="stamp-text mt-3 text-[11px] text-[#4A4A4A] leading-relaxed">
                       Tech: {exhibit.tech}

@@ -23,11 +23,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "The Full-Stack Dossier — Affan Imthiyaz Ahmed",
   description:
-    "Case file on Affan Imthiyaz Ahmed: a full-stack developer building AI-enabled web applications. Currently at Tuenx Technologies.",
+    "Affan Imthiyaz Ahmed is a full-stack developer graduating in 2027 and available for full-time software engineering roles.",
   openGraph: {
     title: "The Full-Stack Dossier — Affan Imthiyaz Ahmed",
     description:
-      "A full-stack developer building AI-enabled web applications — from motion-driven frontends to Java/Spring Boot backends.",
+      "Full-stack developer graduating in 2027 and available for full-time software engineering roles.",
     type: "website",
   },
 };

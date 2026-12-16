@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import Stamp from "./Stamp";
 
 const credentials = [
-  { label: "Case No.", value: "01", note: "Filed 2023" },
+  { label: "Graduation", value: "2027", note: "B.E. Computer Science & Business Systems" },
   { label: "Experience", value: "1 Year", note: "At Tuenx" },
-  { label: "Status", value: "Open", note: "Available for freelance/contract" },
+  { label: "Hiring", value: "Open", note: "Full-time graduate roles" },
 ];
 
 export default function Hero() {
@@ -51,9 +51,9 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="body-text mt-6 max-w-2xl text-base sm:text-lg"
         >
-          A full-stack engineer building AI-enabled web applications — from
-          motion-driven frontends to Java/Spring Boot backends — currently at
-          Tuenx Technologies, with hands-on work on GapHatch and Vespor.
+          I’m a full-stack developer graduating in 2027 and available for
+          full-time software engineering roles. I build web applications with
+          React and Next.js, and backend services with Python and Java.
         </motion.p>
 
         {/* CTA buttons */}
@@ -74,7 +74,7 @@ export default function Hero() {
             href="#contact"
             className="inline-flex items-center gap-2 border-2 border-[#1A1A1A] px-6 py-3 font-serif text-sm text-[#1A1A1A] transition-colors hover:bg-[#1A1A1A] hover:text-[#F4F1EA] sm:text-base"
           >
-            File a report
+            Get in touch
             <span className="text-lg">→</span>
           </a>
         </motion.div>

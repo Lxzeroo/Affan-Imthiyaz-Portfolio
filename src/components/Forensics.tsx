@@ -3,28 +3,14 @@
 import AnimatedSection from "./AnimatedSection";
 import Stamp from "./Stamp";
 
-interface SkillRow {
-  tool: string;
-  code: string;
-  detected: string;
-  finding: string;
-}
-
-const skills: SkillRow[] = [
-  { tool: "Java", code: "JAVA", detected: "Most days", finding: "Primary tool" },
-  { tool: "Spring Boot", code: "SPBT", detected: "Most days", finding: "Primary tool" },
-  { tool: "JavaScript / TypeScript", code: "JS/TS", detected: "Most days", finding: "Primary tool" },
-  { tool: "Next.js / React", code: "NEXT", detected: "Most days", finding: "Primary tool" },
-  { tool: "Tailwind CSS", code: "TWX", detected: "Most days", finding: "Primary tool" },
-  { tool: "Python", code: "PY", detected: "In projects", finding: "Comfortable" },
-  { tool: "FastAPI / LangChain", code: "FAPI/LC", detected: "In projects", finding: "Comfortable" },
-  { tool: "PostgreSQL / Supabase / Prisma", code: "PG/SUPA", detected: "In projects", finding: "Comfortable" },
-  { tool: "MySQL", code: "SQL", detected: "When needed", finding: "Comfortable" },
-  { tool: "Docker", code: "DCKR", detected: "Most projects", finding: "Comfortable" },
-  { tool: "Keycloak / OPA", code: "KC/OPA", detected: "In ZTE build", finding: "Learning" },
-  { tool: "Prometheus / Grafana", code: "PROM/GRAF", detected: "In ZTE build", finding: "Learning" },
-  { tool: "Git & GitHub", code: "GIT", detected: "Daily", finding: "Primary tool" },
-  { tool: "Framer Motion / Three.js", code: "FM/3JS", detected: "In client builds", finding: "Comfortable" },
+const skills = [
+  { category: "Languages", tools: "Python, Java, TypeScript, JavaScript, SQL, C, C++" },
+  { category: "Frontend", tools: "React, Next.js, HTML, CSS, Tailwind CSS, Vite, Framer Motion, Three.js" },
+  { category: "Backend", tools: "FastAPI, Spring Boot, Django, REST APIs" },
+  { category: "Security & identity", tools: "JWT, MFA/TOTP, Web Crypto API, Clerk, Keycloak, Open Policy Agent" },
+  { category: "Databases & ORMs", tools: "PostgreSQL, pgvector, MySQL, Supabase, SQLAlchemy, Prisma" },
+  { category: "AI & data", tools: "LangChain, Ollama, scikit-learn, Streamlit" },
+  { category: "Tooling & testing", tools: "Docker, Git, GitHub Actions, Linux, Playwright, Prometheus, Grafana" },
 ];
 
 const certifications = [
@@ -43,11 +29,6 @@ export default function Forensics() {
 
         <AnimatedSection className="mt-10">
           <Stamp text="Forensics: Tools & Tech" />
-
-          <p className="body-text mt-4 max-w-xl text-sm sm:text-base">
-            Findings are illustrative — what he reaches for day to day, not a
-            ranking.
-          </p>
         </AnimatedSection>
 
         {/* Skills table */}
@@ -55,46 +36,24 @@ export default function Forensics() {
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b-2 border-[#1A1A1A]">
-                <th className="pb-3 pr-4 stamp-text text-[11px] text-[#8C8679] font-medium">
-                  Tool
+                <th scope="col" className="pb-3 pr-4 stamp-text text-[11px] text-[#8C8679] font-medium">
+                  Category
                 </th>
-                <th className="pb-3 pr-4 stamp-text text-[11px] text-[#8C8679] font-medium">
-                  Code
-                </th>
-                <th className="pb-3 pr-4 stamp-text text-[11px] text-[#8C8679] font-medium">
-                  Detected
-                </th>
-                <th className="pb-3 stamp-text text-[11px] text-[#8C8679] font-medium">
-                  Finding
+                <th scope="col" className="pb-3 stamp-text text-[11px] text-[#8C8679] font-medium">
+                  Technologies
                 </th>
               </tr>
             </thead>
             <tbody>
-              {skills.map((row) => (
+              {skills.map(({ category, tools }) => (
                 <tr
-                  key={row.code}
+                  key={category}
                   className="border-b border-dashed border-[#D4CFC4] transition-colors hover:bg-[#F4F1EA]"
                 >
-                  <td className="py-3 pr-4 font-serif text-[#1A1A1A]">
-                    {row.tool}
-                  </td>
-                  <td className="py-3 pr-4 stamp-text text-xs text-[#C41E3A]">
-                    {row.code}
-                  </td>
-                  <td className="py-3 pr-4 text-[#4A4A4A]">{row.detected}</td>
-                  <td className="py-3">
-                    <span
-                      className={`inline-block rounded-full px-2.5 py-0.5 stamp-text text-[10px] ${
-                        row.finding === "Primary tool"
-                          ? "bg-[#1A1A1A] text-[#F4F1EA]"
-                          : row.finding === "Comfortable"
-                            ? "bg-[#D4CFC4] text-[#1A1A1A]"
-                            : "bg-[#B85C38] text-[#F4F1EA]"
-                      }`}
-                    >
-                      {row.finding}
-                    </span>
-                  </td>
+                  <th scope="row" className="py-3 pr-4 font-serif font-normal text-[#1A1A1A]">
+                    {category}
+                  </th>
+                  <td className="py-3 text-[#4A4A4A]">{tools}</td>
                 </tr>
               ))}
             </tbody>

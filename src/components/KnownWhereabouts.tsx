@@ -32,11 +32,11 @@ const movements: Movement[] = [
       "Internship focused on AI strategy and business intelligence, bridging technical AI concepts with business decision-making.",
   },
   {
-    date: "2023 — Now",
+    date: "2023 — 2027 (expected)",
     title: "B.E., Computer Science and Business Systems",
     org: "Canara Engineering College",
     detail:
-      "CGPA: 8.1. Coursework and personal projects spanning full-stack development, machine learning, and applied AI.",
+      "CGPA: 7.5. Coursework and personal projects spanning full-stack development, machine learning, and applied AI.",
   },
 ];
 
