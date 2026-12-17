@@ -29,8 +29,8 @@ export default function Lede() {
               </p>
 
               <p>
-                Currently a Full Stack Developer at Tuenx Technologies, where
-                he&apos;s helped build production sites including GapHatch and Vespor.
+                At Tuenx Technologies, he works on full-stack web applications,
+                including the Vespor academic platform.
                 He also worked on OYUN as a co-developer on a three-person team.
                 He completed internships in data analytics at Venture Launcher
                 and in AI strategy and business intelligence through IBM SkillsBuild.

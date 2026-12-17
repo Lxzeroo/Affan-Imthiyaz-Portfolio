@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check:project-links": "node scripts/check-project-links.mjs",
     "start": "next start",
     "lint": "next lint"
   },

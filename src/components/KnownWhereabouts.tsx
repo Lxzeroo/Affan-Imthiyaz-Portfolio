@@ -22,7 +22,7 @@ const movements: Movement[] = [
     title: "Full Stack Developer",
     org: "Tuenx Technologies",
     detail:
-      "One year (and counting) building full-stack web applications, including work on GapHatch and Vespor — owning both frontend implementation and backend/API work.",
+      "Built the GapHatch website (gaphatch.com) end to end, including its custom Three.js hero and animated marketing pages. Also worked on frontend implementation and backend APIs for Vespor.",
   },
   {
     date: "2025",
