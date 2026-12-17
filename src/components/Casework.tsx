@@ -23,8 +23,8 @@ export default function Casework() {
 
         <div className="mt-12 grid gap-0 divide-y divide-dashed divide-[#D4CFC4]">
           {featuredProjects.map((project, index) => (
-            <AnimatedSection key={project.letter} delay={index * 0.05}>
-              <ProjectCard project={project} />
+            <AnimatedSection key={project.title} delay={index * 0.05}>
+              <ProjectCard project={project} index={index} />
             </AnimatedSection>
           ))}
         </div>
@@ -33,7 +33,7 @@ export default function Casework() {
           <h3 className="headline-md text-xl sm:text-2xl">More builds</h3>
           <ul className="mt-4 divide-y divide-dashed divide-[#D4CFC4]">
             {moreProjects.map((project) => (
-              <li key={project.letter} className="flex flex-wrap items-start justify-between gap-3 py-4">
+              <li key={project.title} className="flex flex-wrap items-start justify-between gap-3 py-4">
                 <div className="max-w-xl">
                   <h4 className="headline-md text-lg">{project.title}</h4>
                   <p className="body-text mt-1 text-sm">{project.summary ?? project.description}</p>

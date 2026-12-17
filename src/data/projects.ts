@@ -1,7 +1,6 @@
 export type ProjectStatus = "Shipped" | "Open Source" | "In Progress" | "Client Work";
 
 export type Project = {
-  letter: string;
   title: string;
   description: string;
   summary?: string;
@@ -19,7 +18,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    letter: "A",
     title: "LLMRoute",
     description:
       "A gateway for local language models that reuses eligible responses through semantic caching, routes requests by compute and budget, and answers questions using uploaded documents.",
@@ -30,7 +28,6 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/Lxzeroo/LLMRoute",
   },
   {
-    letter: "B",
     title: "PyZTNA",
     description:
       "A Zero Trust Network Access platform for Windows with multi-factor authentication, attribute-based access control, device attestation, and continuous session verification.",
@@ -41,7 +38,6 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/Lxzeroo/ZTNA",
   },
   {
-    letter: "C",
     title: "CryptoVault",
     description:
       "An encrypted file-sharing app that uses the browser’s Web Crypto API for encryption and integrity checks, with a FastAPI backend that stores encrypted files.",
@@ -53,7 +49,6 @@ export const projects: Project[] = [
     // TODO: Add liveUrl after verifying the complete upload and download flow in production.
   },
   {
-    letter: "D",
     title: "OYUN: Sports Venue Booking Platform (Web and Android)",
     description:
       "Co-built a platform that helps players in Mangalore discover sports venues, check real-time slot availability, and book online. The platform includes a partner portal for venue owners.",
@@ -72,7 +67,6 @@ export const projects: Project[] = [
     // TODO: Replace liveUrl with the public booking URL once bookings launch.
   },
   {
-    letter: "E",
     title: "The Full-Stack Dossier",
     description:
       "A responsive Next.js portfolio with an editorial layout for projects, experience, skills, and résumé downloads.",
@@ -84,7 +78,6 @@ export const projects: Project[] = [
     liveUrl: "https://affan-imthiyaz.netlify.app/",
   },
   {
-    letter: "F",
     title: "GapHatch",
     description:
       "Contributed to early product brainstorming and built a marketing site with a custom Three.js hero and Framer Motion interactions.",
@@ -97,7 +90,6 @@ export const projects: Project[] = [
     // TODO: Add liveUrl or caseStudyUrl with the client’s permission.
   },
   {
-    letter: "G",
     title: "Vespor",
     description:
       "An academic workspace for college students, with tools for organizing coursework, planning deadlines, and tracking attendance. Contributed to product development and designed the brand mark.",
@@ -109,7 +101,6 @@ export const projects: Project[] = [
     liveUrl: "https://vespor.app/",
   },
   {
-    letter: "H",
     title: "Promptly AI",
     description:
       "A Bauhaus-inspired web app that uses OpenRouter to turn rough notes into reusable prompts tailored to different AI tools.",
@@ -120,7 +111,6 @@ export const projects: Project[] = [
     // TODO: Add the confirmed Vercel production URL as liveUrl.
   },
   {
-    letter: "I",
     title: "Nemotron Terminal",
     description:
       "A terminal-inspired chat app with a React frontend and a FastAPI backend that calls NVIDIA’s Nemotron models.",
@@ -131,7 +121,6 @@ export const projects: Project[] = [
     // TODO: Add liveUrl after verifying the deployed chat frontend and API.
   },
   {
-    letter: "J",
     title: "Zero Trust Engine (ZTE)",
     description:
       "A Spring Boot backend for controlling access to financial data with Keycloak and Open Policy Agent, with Docker-based services and Prometheus/Grafana observability.",
@@ -142,7 +131,6 @@ export const projects: Project[] = [
     // TODO: Add repoUrl when the sanitized source is ready to publish.
   },
   {
-    letter: "K",
     title: "Agentic AI Tech News Aggregator",
     description:
       "A Dockerized FastAPI service that uses LangChain to extract, classify, and summarize technical news, with vector search for relevance ranking.",
@@ -152,7 +140,6 @@ export const projects: Project[] = [
     // TODO: Add repoUrl after confirming publication or caseStudyUrl when a walkthrough is available.
   },
   {
-    letter: "L",
     title: "Expense Anomaly Detector",
     description:
       "An unsupervised machine learning tool that uses Isolation Forest to flag unusual transactions, with an interactive Streamlit dashboard and a command-line interface.",
@@ -163,7 +150,6 @@ export const projects: Project[] = [
     // TODO: Add the public Streamlit URL as liveUrl after confirming it is available.
   },
   {
-    letter: "M",
     title: "Employee Leave Management System",
     description:
       "Built a Java and JavaFX desktop app for submitting leave requests, reviewing approvals, and tracking request status.",

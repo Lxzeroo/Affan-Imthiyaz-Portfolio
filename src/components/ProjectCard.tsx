@@ -22,7 +22,16 @@ export function ProjectStatusBadge({
   );
 }
 
-export default function ProjectCard({ project }: { project: Project }) {
+function exhibitLetter(index: number): string {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let label = "";
+  for (let position = index + 1; position > 0; position = Math.floor((position - 1) / 26)) {
+    label = alphabet[(position - 1) % 26] + label;
+  }
+  return label;
+}
+
+export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const links = [
     { url: project.repoUrl, label: "View source" },
     { url: project.liveUrl, label: project.status === "In Progress" ? "Project site" : "Live demo" },
@@ -35,7 +44,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:gap-6">
         <div className="shrink-0">
           <div className="flex h-12 w-12 items-center justify-center border-2 border-[#1A1A1A] bg-[#1A1A1A] text-[#F4F1EA] font-serif text-lg font-bold">
-            {project.letter}
+            {exhibitLetter(index)}
           </div>
         </div>
 
