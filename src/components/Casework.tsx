@@ -35,7 +35,20 @@ export default function Casework() {
             {moreProjects.map((project) => (
               <li key={project.title} className="flex flex-wrap items-start justify-between gap-3 py-4">
                 <div className="max-w-xl">
-                  <h4 className="headline-md text-lg">{project.title}</h4>
+                  <h4 className="headline-md text-lg">
+                    {project.repoUrl || project.liveUrl ? (
+                      <a
+                        href={project.repoUrl || project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline focus-visible:underline"
+                      >
+                        {project.title}
+                      </a>
+                    ) : (
+                      project.title
+                    )}
+                  </h4>
                   <p className="body-text mt-1 text-sm">{project.summary ?? project.description}</p>
                 </div>
                 <ProjectStatusBadge status={project.status} fallback={project.linkNote} />
