@@ -1,4 +1,4 @@
-const TEST_EVENT = "relay.test";
+const TEST_EVENTS = ["relay.test", "order.paid"];
 const MAX_BYTES = 20_000;
 const headers = { "cache-control": "no-store", "x-content-type-options": "nosniff" };
 
@@ -10,8 +10,9 @@ export function GET() {
   return json({
     status: "ready",
     method: "POST",
-    eventType: TEST_EVENT,
-    usage: "Send a relay.test event from the Relay dashboard.",
+    eventType: "relay.test",
+    eventTypes: TEST_EVENTS,
+    usage: "Send relay.test or the default order.paid sample from Relay.",
   });
 }
 
@@ -55,11 +56,12 @@ export async function POST(request: Request) {
   } catch {
     return json({ error: "Request body is not valid JSON." }, 400);
   }
-  if (!event || typeof event !== "object" || !("type" in event) || event.type !== TEST_EVENT
+  if (!event || typeof event !== "object" || !("type" in event) || typeof event.type !== "string"
+    || !TEST_EVENTS.includes(event.type)
     || !("timestamp" in event) || typeof event.timestamp !== "string"
     || !Number.isFinite(Date.parse(event.timestamp)) || !("data" in event)) {
-    return json({ error: "Send a relay.test event with a timestamp and data." }, 422);
+    return json({ error: "Send a relay.test or order.paid event with a timestamp and data." }, 422);
   }
 
-  return json({ status: "received", webhookId, type: TEST_EVENT });
+  return json({ status: "received", webhookId, type: event.type });
 }
