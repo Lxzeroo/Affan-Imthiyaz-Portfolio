@@ -18,6 +18,73 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "PinBoli",
+    description:
+      "A delivery address checker for India. It flags conflicting PIN codes, lets reviewers search the post office directory, and supports batch CSV review before dispatch.",
+    tech: "JavaScript · Node.js · Vercel",
+    status: "Shipped",
+    placement: "featured",
+    liveUrl: "https://pinboli-demo-lxzeroo.vercel.app/",
+  },
+  {
+    title: "Floor Plan Detector",
+    description:
+      "A browser tool that detects doors and windows in digital floor plans and photographed sketches. Users can review the results and map evacuation drills with alternate routes when exits are blocked.",
+    tech: "JavaScript · ONNX Runtime Web · PDF.js",
+    status: "Shipped",
+    placement: "featured",
+    repoUrl: "https://github.com/Lxzeroo/floor-plan-detector",
+    liveUrl: "https://lxzeroo.github.io/floor-plan-detector/",
+  },
+  {
+    title: "Relay Webhooks",
+    description:
+      "A webhook delivery service that queues and signs outgoing requests, retries failed deliveries, and tracks each attempt in a dashboard.",
+    tech: "TypeScript · Cloudflare Workers · Durable Objects",
+    status: "Shipped",
+    placement: "more",
+    repoUrl: "https://github.com/Lxzeroo/relay-webhooks",
+    liveUrl: "https://relay-webhooks.affanimtiyaz2312.workers.dev/",
+  },
+  {
+    title: "Fursa",
+    description:
+      "A job board for India and the Gulf that gathers public employer listings, removes duplicates, and lets visitors filter and bookmark jobs.",
+    tech: "Python · Next.js · GitHub Actions",
+    status: "Shipped",
+    placement: "more",
+    repoUrl: "https://github.com/Lxzeroo/fursa-jobs",
+    liveUrl: "https://lxzeroo.github.io/fursa-jobs/",
+  },
+  {
+    title: "Grillion",
+    description:
+      "A daily geography and trivia game where correct answers drive a drill deeper. A portrait layout keeps the answer box and controls in view on phones.",
+    tech: "React · Vite · TypeScript · Cloudflare Pages",
+    status: "Shipped",
+    placement: "more",
+    liveUrl: "https://grillion.pages.dev/",
+  },
+  {
+    title: "Phishing URL Detector",
+    description:
+      "A local tool that prioritizes URLs for analyst review using hostname features. Its evaluation holds out entire registered domains from training.",
+    tech: "Python · scikit-learn",
+    status: "Open Source",
+    placement: "more",
+    repoUrl: "https://github.com/Lxzeroo/phishing-url-detector",
+  },
+  {
+    title: "Flower",
+    description:
+      "A procedural daisy bouquet animation with seeded generation and exports for still images and animated loops.",
+    tech: "Python · NumPy · Pillow",
+    status: "Shipped",
+    placement: "more",
+    repoUrl: "https://github.com/Lxzeroo/Flower",
+    liveUrl: "https://lxzeroo.github.io/Flower/",
+  },
+  {
     title: "LLMRoute",
     description:
       "A gateway for local language models that reuses eligible responses through semantic caching, routes requests by compute and budget, and answers questions using uploaded documents.",
@@ -38,15 +105,15 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/Lxzeroo/ZTNA",
   },
   {
-    title: "CryptoVault",
+    title: "Linkloom",
     description:
-      "An encrypted file-sharing app that uses the browser’s Web Crypto API for encryption and integrity checks, with a FastAPI backend that stores encrypted files.",
+      "A file-sharing app that encrypts files in the browser and shares them through private, expiring links. Its FastAPI backend stores the encrypted files.",
     tech: "React · Vite · Web Crypto API · FastAPI · SQLite",
     role: "Developer",
     status: "Open Source",
     placement: "featured",
     repoUrl: "https://github.com/Lxzeroo/cryptovault",
-    // TODO: Add liveUrl after verifying the complete upload and download flow in production.
+    liveUrl: "https://linkloom-share.pages.dev/",
   },
   {
     title: "OYUN: Sports Venue Booking Platform (Web and Android)",
@@ -75,7 +142,6 @@ export const projects: Project[] = [
     status: "Shipped",
     placement: "more",
     repoUrl: "https://github.com/Lxzeroo/Affan-Imthiyaz-Portfolio",
-    liveUrl: "https://affan-imthiyaz.netlify.app/",
   },
   {
     title: "GapHatch",

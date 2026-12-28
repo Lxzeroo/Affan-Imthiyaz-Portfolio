@@ -35,20 +35,33 @@ export default function Casework() {
             {moreProjects.map((project) => (
               <li key={project.title} className="flex flex-wrap items-start justify-between gap-3 py-4">
                 <div className="max-w-xl">
-                  <h4 className="headline-md text-lg">
-                    {project.repoUrl || project.liveUrl ? (
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h4 className="headline-md text-lg">
+                      {project.repoUrl || project.liveUrl ? (
+                        <a
+                          href={project.repoUrl || project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline focus-visible:underline"
+                        >
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
+                    </h4>
+                    {project.repoUrl && project.liveUrl && (
                       <a
-                        href={project.repoUrl || project.liveUrl}
+                        href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline focus-visible:underline"
+                        aria-label={`Live demo for ${project.title}`}
+                        className="font-serif text-sm text-[#C41E3A] hover:underline focus-visible:underline"
                       >
-                        {project.title}
+                        Live demo <span aria-hidden="true">→</span>
                       </a>
-                    ) : (
-                      project.title
                     )}
-                  </h4>
+                  </div>
                   <p className="body-text mt-1 text-sm">{project.summary ?? project.description}</p>
                 </div>
                 <ProjectStatusBadge status={project.status} fallback={project.linkNote} />
