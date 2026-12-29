@@ -11,8 +11,7 @@ export default function Lede() {
         <AnimatedSection className="mt-10">
           {/* Byline */}
           <p className="stamp-text text-xs tracking-[0.15em] text-[#8C8679]">
-            By The Investigation Desk · Reporting from Bengaluru, between Tuenx
-            Technologies and independent builds
+            By The Investigation Desk · Reporting from Bengaluru
           </p>
 
           {/* Content — two-column newspaper style on larger screens */}
@@ -29,7 +28,7 @@ export default function Lede() {
               </p>
 
               <p>
-                At Tuenx Technologies, he works on full-stack web applications,
+                At Tuenx Technologies, he worked on full-stack web applications,
                 including the Vespor academic platform.
                 He also worked on OYUN as a co-developer on a three-person team.
                 He completed internships in data analytics at Venture Launcher

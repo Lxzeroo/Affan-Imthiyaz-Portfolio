@@ -31,10 +31,21 @@ export default function FileReport() {
               <div className="mt-8 space-y-3 stamp-text text-xs text-[#4A4A4A]">
                 <p>
                   <span className="text-[#8C8679]">Direct line:</span>{" "}
-                  affanimtiyaz2312@gmail.com
+                  <a
+                    href="mailto:affanimtiyaz2312@gmail.com"
+                    className="hover:underline focus-visible:underline"
+                  >
+                    affanimtiyaz2312@gmail.com
+                  </a>
                 </p>
                 <p>
-                  <span className="text-[#8C8679]">Phone:</span> +91 99012 54776
+                  <span className="text-[#8C8679]">Phone:</span>{" "}
+                  <a
+                    href="tel:+919901254776"
+                    className="hover:underline focus-visible:underline"
+                  >
+                    +91 99012 54776
+                  </a>
                 </p>
               </div>
 

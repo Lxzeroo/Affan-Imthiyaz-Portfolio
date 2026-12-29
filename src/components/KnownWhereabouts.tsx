@@ -18,7 +18,7 @@ const movements: Movement[] = [
     detail: "Collected and prepared startup and investor data for an AI-assisted matching product.",
   },
   {
-    date: "May 2025 — Now",
+    date: "Past role · Started May 2025",
     title: "Full Stack Developer",
     org: "Tuenx Technologies",
     detail:

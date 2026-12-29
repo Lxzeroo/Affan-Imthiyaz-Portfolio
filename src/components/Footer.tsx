@@ -16,9 +16,8 @@ export default function Footer() {
                 Affan Imthiyaz Ahmed
               </h3>
               <p className="body-text mt-3 max-w-sm text-sm leading-relaxed text-[#B8B3A8]">
-                A full-stack developer building AI-enabled web applications —
-                currently at Tuenx Technologies, with independent work on
-                Vespor and other builds.
+                A full-stack developer building AI-enabled web applications.
+                Open to full-time software engineering roles.
               </p>
               <p className="stamp-text mt-3 text-[11px] text-[#8C8679]">
                 Bengaluru, India · Remote-friendly.

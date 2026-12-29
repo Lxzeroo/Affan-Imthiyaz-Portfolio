@@ -5,8 +5,8 @@ import Stamp from "./Stamp";
 
 const credentials = [
   { label: "Graduation", value: "2027", note: "B.E. Computer Science & Business Systems" },
-  { label: "Experience", value: "1 Year", note: "At Tuenx" },
-  { label: "Hiring", value: "Open", note: "Full-time graduate roles" },
+  { label: "Experience", value: "1 Year", note: "Full-stack development" },
+  { label: "Availability", value: "Open", note: "Full-time roles" },
 ];
 
 export default function Hero() {
