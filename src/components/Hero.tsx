@@ -20,7 +20,13 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
           className="mb-8 inline-block"
         >
-          <Stamp text="Open to Work" />
+          <a
+            href="#contact"
+            aria-label="Open to Work — contact Affan"
+            className="inline-block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C41E3A]"
+          >
+            <Stamp text="Open to Work" />
+          </a>
         </motion.div>
 
         {/* Headline */}
