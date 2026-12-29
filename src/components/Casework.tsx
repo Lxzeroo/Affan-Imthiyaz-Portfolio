@@ -1,6 +1,6 @@
 import { projects } from "../data/projects";
 import AnimatedSection from "./AnimatedSection";
-import ProjectCard, { ProjectStatusBadge } from "./ProjectCard";
+import ProjectCard, { ProjectLiveLink, ProjectStatusBadge } from "./ProjectCard";
 import Stamp from "./Stamp";
 
 const featuredProjects = projects.filter(({ placement }) => placement === "featured");
@@ -50,17 +50,7 @@ export default function Casework() {
                         project.title
                       )}
                     </h4>
-                    {project.repoUrl && project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Live demo for ${project.title}`}
-                        className="font-serif text-sm text-[#C41E3A] hover:underline focus-visible:underline"
-                      >
-                        Live demo <span aria-hidden="true">→</span>
-                      </a>
-                    )}
+                    <ProjectLiveLink project={project} />
                   </div>
                   <p className="body-text mt-1 text-sm">{project.summary ?? project.description}</p>
                 </div>

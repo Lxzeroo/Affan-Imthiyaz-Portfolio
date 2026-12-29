@@ -22,6 +22,24 @@ export function ProjectStatusBadge({
   );
 }
 
+export function ProjectLiveLink({ project }: { project: Project }) {
+  if (!project.liveUrl) return null;
+
+  const label = project.status === "In Progress" ? "Project site" : "Live demo";
+
+  return (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} for ${project.title}`}
+      className="inline-flex items-center gap-1.5 whitespace-nowrap font-serif text-sm text-[#C41E3A] hover:underline focus-visible:underline"
+    >
+      {label} <span aria-hidden="true">→</span>
+    </a>
+  );
+}
+
 function exhibitLetter(index: number): string {
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   let label = "";
@@ -34,7 +52,6 @@ function exhibitLetter(index: number): string {
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const links = [
     { url: project.repoUrl, label: "View source" },
-    { url: project.liveUrl, label: project.status === "In Progress" ? "Project site" : "Live demo" },
     { url: project.caseStudyUrl, label: "Read case study" },
   ].filter(({ url }) => url);
   const details = [project.period, project.role].filter(Boolean).join(" · ");
@@ -50,7 +67,10 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <h3 className="headline-md text-xl sm:text-2xl">{project.title}</h3>
+            <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="headline-md text-xl sm:text-2xl">{project.title}</h3>
+              <ProjectLiveLink project={project} />
+            </div>
             <ProjectStatusBadge status={project.status} />
           </div>
 
@@ -68,9 +88,9 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             Tech: {project.tech}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            {links.length ? (
-              links.map(({ url, label }) => (
+          {(links.length > 0 || details || !project.liveUrl) && (
+            <div className="mt-4 flex flex-wrap items-center gap-4">
+              {links.map(({ url, label }) => (
                 <a
                   key={label}
                   href={url}
@@ -81,14 +101,15 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                   <span>{label}</span>
                   <span aria-hidden="true">→</span>
                 </a>
-              ))
-            ) : (
-              <span className="stamp-text text-[10px] text-[#4A4A4A]">
-                {project.linkNote ?? "No public link"}
-              </span>
-            )}
-            {details && <span className="stamp-text text-[10px] text-[#8C8679]">{details}</span>}
-          </div>
+              ))}
+              {links.length === 0 && !project.liveUrl && (
+                <span className="stamp-text text-[10px] text-[#4A4A4A]">
+                  {project.linkNote ?? "No public link"}
+                </span>
+              )}
+              {details && <span className="stamp-text text-[10px] text-[#8C8679]">{details}</span>}
+            </div>
+          )}
         </div>
       </div>
     </article>
