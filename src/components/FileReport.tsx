@@ -41,8 +41,7 @@ export default function FileReport() {
               <hr className="hairline my-6 max-w-xs" />
 
               <p className="stamp-text text-[10px] text-[#8C8679] leading-relaxed max-w-xs">
-                Availability: Full-time at Tuenx Technologies, open to select
-                freelance / contract work and collaborations on the side.
+                Availability: Actively seeking full-time software engineering roles.
               </p>
             </div>
 
